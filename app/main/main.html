@@ -1,0 +1,1373 @@
+<router-outlet></router-outlet>
+
+
+    <audio #bgAudio loop>
+  <source src="/Late_Night_Relaxing_Night_Jazz_Soothing_Jazz_Music_for_Sleep_RelaxMP3 (mp3cut.net).mp3" type="audio/mp3">
+</audio>
+
+    <div class="preloader hidden">
+        <div class="preloader-content">
+            <div class="preloader-logo">Villa Misk Hotel</div>
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+
+   <!-- Header with Two Bars -->
+<header id="header">
+    <div class="header-top">
+        <div class="header-top-contact">  
+            <div class="language-switcher">
+                <select  id="language-selector">
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                </select>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-icon">
+                        
+   
+
+                    <svg style="color:white" class="thin-user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 11.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z" fill="none" stroke="currentColor" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.5 18.2c1.6-2.7 4.2-3.8 6.5-3.8s4.9 1.1 6.5 3.8" fill="none" stroke="currentColor" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="account-text">ACCOUNT</span>
+                      
+
+
+
+
+
+
+<button class="audio-toggle" (click)="toggleAudio(); $event.stopPropagation()">
+      <img 
+        [src]="isPlaying ? '/SpeakerHigh.svg' : '/Vector.svg'" 
+        class="audio-icon"
+        alt="Audio Toggle"
+      />
+    </button>
+                </div>
+ 
+                <div class="user-dropdown">
+                    <a href="#" class="login-link" data-translate="login">Login</a>
+                    <a href="#" class="signup-link" data-translate="signup">Sign Up</a>
+                    <a href="#" data-translate="myProfile">My Profile</a>
+                    <a href="#" data-translate="bookings">Bookings</a>
+                    <a href="#" data-translate="logout">Logout</a>
+                </div>
+
+                
+            </div></div>
+
+        <div class="header-top-center">
+            <div class="logo">
+                <img class="logo" src="/khobr.png">
+            </div>
+        </div>
+
+       
+        <div class="header-right">
+
+    <div class="right-controls">
+        
+
+        <!-- Social Icons -->
+        <div class="social-icons">
+            <a href="#" aria-label="TikTok" class="icon-tiktok">
+                <img src="/TiktokLogo-1.svg" alt="TikTok Icon">
+            </a>
+            <a href="#" aria-label="Snapchat" class="icon-snapchat">
+                <img src="/SnapchatLogo-1.svg" alt="Snapchat Icon">
+            </a>
+            <a href="#" aria-label="Instagram" class="icon-instagram">
+                <img src="/InstagramLogo-1.svg" alt="Instagram Icon">
+            </a>
+            <a href="#" aria-label="Facebook" class="icon-facebook">
+                <img src="/FacebookLogo-1.svg" alt="Facebook Icon">
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+    <div class="header-main">
+        <nav>
+            <ul>
+                <li><a href="index.html" data-translate="home">HOME</a></li>
+                <li><a href="rooms.html" data-translate="rooms">ROOMS</a></li>
+                <li><a href="dining.html" data-translate="dining">DINING</a></li>
+                <li><a href="offers.html" data-translate="offers">OFFERS</a></li>
+                <li><a href="events.html" data-translate="events">EVENTS</a></li>
+                <li><a href="#gallery-section" data-translate="gallery">GALLERY</a></li>
+                <li><a href="about.html" data-translate="about">ABOUT US</a></li>
+          <li class="booking-toggle-item">
+                <button #toggleBookingBtn class="btn toggle-booking-nav" (click)="toggleBooking()">
+                    {{ showBooking ? 'Hide Booking' : 'Show Booking' }}
+                </button>
+            </li>
+        </ul>
+        </nav>
+    </div>
+</header>
+
+
+    
+<div id="smooth-wrapper">
+  <div id="smooth-content">
+
+
+      <section class="hero-container" #heroSection>
+   
+      <!-- Main Video Container -->
+      <div class="video-wrapper" #videoContainer>
+        <video autoplay muted loop playsinline>
+          <source src="/1.mp4" type="video/mp4" />
+        </video>
+        <div class="center-overlay">
+          <h1 class="ethereal">ETHEREAL EXPERIENCE</h1>
+        </div>
+      </div>
+
+      <!-- Left Side Content -->
+      <div class="left-content">
+        <div class="look-text" #lookText>
+          <span class="look-word">LOOK</span>
+          <span style="  margin-top: 10px;
+" class="find-word">FIND</span>
+        </div>
+        <div class="beyond-text" #beyondText>BEYOND LIMITS.</div>
+      </div>
+
+  
+      <!-- Bottom True Perfection Text -->
+      <div class="true-perfection" #trueText>
+        <h2>TRUE PERFECTION.</h2>
+      </div>
+
+  
+
+       
+
+
+<div class="hero-booking-widget vertical" *ngIf="showBooking">
+    <div class="booking-form">
+        <div class="form-group">
+            <label for="check-in" data-translate="checkin">CHECK-IN</label>
+            <input type="date" id="check-in">
+        </div>
+        <div class="form-group">
+            <label for="check-out" data-translate="checkout">CHECK-OUT</label>
+            <input type="date" id="check-out">
+        </div>
+        <div class="form-group">
+            <label for="guests" data-translate="guests">GUESTS</label>
+            <select id="guests">
+                <option data-translate="guest1a">1 Adult</option>
+                <option data-translate="guest2a">2 Adults</option>
+                <option data-translate="guest2a1c">2 Adults, 1 Child</option>
+                <option data-translate="guest2a2c">2 Adults, 2 Children</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="promo-code" data-translate="promo">PROMO CODE</label>
+            <input type="text" id="promo-code" placeholder="Optional" data-translate-placeholder="promoPlaceholder">
+        </div>
+        <div class="form-group">
+            <label style="visibility: hidden;" data-translate="checkAvail">Check Availability</label>
+            <button style="height: 52px;" class="btn" data-translate="checkRates">
+                Check Rates
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+    </section>
+
+
+    
+
+    <section  class="gallery-section" #gallery>
+      <h2  class="gallery-title">Visual Harmony</h2>
+      <div class="gallery-track">
+        <div class="gallery-item portrait">
+          <img src="/pexels-pixabay-271624.jpg" alt="Portrait 1" />
+          <span class="img-title">Essence</span>
+        </div>
+        <div class="gallery-item landscape">
+          <img src="/pexels-pixabay-271624.jpg" alt="Landscape 1" />
+          <span class="img-title">Horizons</span>
+        </div>
+        <div class="gallery-item portrait">
+          <img src="/pexels-pixabay-271624.jpg" alt="Portrait 2" />
+          <span class="img-title">Whisper</span>
+        </div>
+        <div class="gallery-item landscape">
+          <img src="/pexels-pixabay-271624.jpg" alt="Landscape 2" />
+          <span class="img-title">Stillness</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Rooms Slider -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="elegantAccommodations">Elegant Accommodations</h2>
+                <p data-translate="elegantDesc">Discover our collection of meticulously designed rooms and suites</p>
+            </div>
+
+            <div class="rooms-slider" id="rooms-slider-1">
+                <div class="slide"
+                    style="background-image: url('1');">
+                    <div class="slide-content">
+                        <h3 data-translate="deluxeSuite">Deluxe Suite</h3>
+                        <p data-translate="deluxeSuiteDesc">Indulge in breathtaking views from your private sanctuary,
+                            featuring a spacious living area and premium amenities.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreSuite">Explore Suite <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="slide-content">
+                        <h3 data-translate="execKingRoom">Executive King Room</h3>
+                        <p data-translate="execKingRoomDesc">Experience refined luxury with our elegantly appointed
+                            Executive King Room, featuring a comfortable sitting area and premium amenities.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreRoom">Explore Room <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="slide-content">
+                        <h3 data-translate="presidentialSuite">Presidential Suite</h3>
+                        <p data-translate="presidentialSuiteDesc">The epitome of luxury, our Presidential Suite offers
+                            expansive living spaces, a private dining room, and panoramic views of Cairo.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreSuite">Explore Suite <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="slider-nav">
+                    <div class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+
+                <div class="slider-dots">
+                    <div class="slider-dot" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot active" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section class="section">
+        <div class="container">
+         
+            <div class="rooms-slider" id="rooms-slider-2">
+                <div class="slide"
+                    style="background-image: url('1');">
+                    <div class="slide-content">
+                        <h3 data-translate="deluxeSuite">Deluxe Suite</h3>
+                        <p data-translate="deluxeSuiteDesc">Indulge in breathtaking views from your private sanctuary,
+                            featuring a spacious living area and premium amenities.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreSuite">Explore Suite <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="slide-content">
+                        <h3 data-translate="execKingRoom">Executive King Room</h3>
+                        <p data-translate="execKingRoomDesc">Experience refined luxury with our elegantly appointed
+                            Executive King Room, featuring a comfortable sitting area and premium amenities.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreRoom">Explore Room <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="slide-content">
+                        <h3 data-translate="presidentialSuite">Presidential Suite</h3>
+                        <p data-translate="presidentialSuiteDesc">The epitome of luxury, our Presidential Suite offers
+                            expansive living spaces, a private dining room, and panoramic views of Cairo.</p>
+                        <a href="rooms.html" class="btn btn-outline" data-translate="exploreSuite">Explore Suite <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="slider-nav">
+                    <div class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+
+                <div class="slider-dots">
+                    <div class="slider-dot" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot active" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <section class="vision-section" #vision>
+  <div class="vision-content-right">
+    <div class="vision-images">
+      <!-- Pattern: Portrait Video → Landscape Image → Portrait Video → Landscape Image -->
+      
+      <!-- 1. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video1-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+
+      <!-- 2. Landscape Image -->
+      <div class="vision-img landscape-group">
+        <img src="/pexels-pixabay-271624.jpg" alt="Landscape Vision 1" />
+      </div>
+
+      <!-- 3. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video2-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+    </div>
+    
+
+    <div class="vision-text-wrapper">
+      <div class="vision-text">
+        <h2>CINEMA</h2>
+        <p id="typeWriter">
+          We believe in capturing the silent narrative—the ephemeral moments that define an experience. Our vision is to elevate simple motion into profound art, creating legacies that resonate with beauty and timelessness.
+        </p>
+       
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div style="height: 200px;  background-color:#E0E0E0">.</div>
+
+
+<section class="vision-section" #vision1>
+  <div class="vision-content">
+    <div class="vision-images">
+      <!-- Pattern: Portrait Video → Landscape Image → Portrait Video → Landscape Image -->
+      
+      <!-- 1. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video1-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+
+      <!-- 2. Landscape Image -->
+      <div class="vision-img landscape-group">
+        <img src="/pexels-pixabay-271624.jpg" alt="Landscape Vision 1" />
+      </div>
+
+      <!-- 3. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video2-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+    </div>
+    
+
+    <div class="vision-text-wrapper">
+      <div class="vision-text">
+        <h2>POOL</h2>
+        <p id="typeWriter1">
+          We believe in capturing the silent narrative—the ephemeral moments that define an experience. Our vision is to elevate simple motion into profound art, creating legacies that resonate with beauty and timelessness.
+        </p>
+       
+      </div>
+    </div>
+  </div>
+
+</section>
+     
+  <div style="height: 200px;  background-color:#E0E0E0">.</div>
+
+<section class="vision-section" #vision2>
+  <div class="vision-content-right">
+    <div class="vision-images">
+      <!-- Pattern: Portrait Video → Landscape Image → Portrait Video → Landscape Image -->
+      
+      <!-- 1. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video1-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+
+      <!-- 2. Landscape Image -->
+      <div class="vision-img landscape-group">
+        <img src="/pexels-pixabay-271624.jpg" alt="Landscape Vision 1" />
+      </div>
+
+      <!-- 3. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video2-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+    </div>
+    
+
+    <div class="vision-text-wrapper">
+      <div class="vision-text">
+        <h2>COFFEE</h2>
+        <p id="typeWriter2">
+          We believe in capturing the silent narrative—the ephemeral moments that define an experience. Our vision is to elevate simple motion into profound art, creating legacies that resonate with beauty and timelessness.
+        </p>
+    
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div style="height: 200px;  background-color:#E0E0E0">.</div>
+
+   
+<section class="vision-section" #vision3>
+  <div class="vision-content">
+    <div class="vision-images">
+      <!-- Pattern: Portrait Video → Landscape Image → Portrait Video → Landscape Image -->
+      
+      <!-- 1. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video1-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+
+      <!-- 2. Landscape Image -->
+      <div class="vision-img landscape-group">
+        <img src="/pexels-pixabay-271624.jpg" alt="Landscape Vision 1" />
+      </div>
+
+      <!-- 3. Portrait Video -->
+      <div class="vision-img portrait-group">
+        <video 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          preload="metadata"
+          poster="/path-to-portrait-video2-thumbnail.jpg" 
+          src="/WhatsApp Video 2025-11-27 at 10.02.33 AM.mp4">
+        </video>
+      </div>
+    </div>
+    
+
+    <div class="vision-text-wrapper">
+      <div class="vision-text">
+        <h2>GYM</h2>
+       
+        <p id="typeWriter3"> 
+         Our vision is to elevate simple motion into profound art, creating legacies that resonate with beauty and timelessness.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div style="height:200px">.</div>
+
+
+   
+    <!-- Two Column Section -->
+    <section class="section">
+        <div class="container">
+            <div class="two-column">
+                <div class="column-content fade-in">
+                    <h2 data-translate="journeyTitle">Embark on a journey of extravagant delights</h2>
+                    <p data-translate="journeyDesc">Our Villa Misk Hotel Heartists, with their flawless service, pride
+                        themselves on making your luxury stay in Cairo truly exceptional. Each of our guest rooms and
+                        suites is a private sanctuary, complete with Art Deco design elements and inspiring city views,
+                        while thoughtful amenities throughout the hotel range from a beauty salon to a fully equipped
+                        fitness center.</p>
+                    <a href="#" class="btn" data-translate="seeAllPhotos">See All Photos <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="column-images fade-in">
+                    <img src="https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                        alt="Luxury Room">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                        alt="Hotel View">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- NEW: Fairmont Style Slider -->
+<section class="fairmont-slider-section">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2 data-translate="discoverMoments">Discover Our Moments</h2>
+            <p data-translate="discoverMomentsDesc">A glimpse into the experiences that await you</p>
+        </div>
+    </div>
+    
+    <!-- Swiper -->
+    <div class="swiper fairmont-slider">
+        <div class="swiper-wrapper">
+            <!-- Your slides here (keep your existing slides) -->
+            <div class="swiper-slide">
+                <img src="/upscaler-magnific-models-poster-v2.webp" alt="Slider Image 1">
+                <div class="slide-text-overlay">
+                    <h3 data-translate="sliderTitle1">Timeless Elegance</h3>
+                    <p data-translate="sliderDesc1">Discover our historic and beautifully restored lobby</p>
+                </div>
+            </div>
+
+             <div class="swiper-slide">
+                <img src="/upscaler-magnific-models-poster-v2.webp" alt="Slider Image 1">
+                <div class="slide-text-overlay">
+                    <h3 data-translate="sliderTitle1">Timeless Elegance</h3>
+                    <p data-translate="sliderDesc1">Discover our historic and beautifully restored lobby</p>
+                </div>
+            </div>
+
+             <div class="swiper-slide">
+                <img src="/upscaler-magnific-models-poster-v2.webp" alt="Slider Image 1">
+                <div class="slide-text-overlay">
+                    <h3 data-translate="sliderTitle1">Timeless Elegance</h3>
+                    <p data-translate="sliderDesc1">Discover our historic and beautifully restored lobby</p>
+                </div>
+            </div>
+
+             <div class="swiper-slide">
+                <img src="assets/1.webp" alt="Slider Image 1">
+                <div class="slide-text-overlay">
+                    <h3 data-translate="sliderTitle1">Timeless Elegance</h3>
+                    <p data-translate="sliderDesc1">Discover our historic and beautifully restored lobby</p>
+                </div>
+            </div>
+            <!-- ... other slides ... -->
+        </div>
+        
+        <!-- Add navigation buttons -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        
+        <!-- Add pagination -->
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+     <!-- Gallery Section -->
+    <section id="gallery-section" class="section gallery-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="galleryTitle">Our Gallery</h2>
+                <p data-translate="galleryDesc">Explore the beauty and elegance of Villa Misk Hotel</p>
+            </div>
+            <div class="gallery-categories fade-in">
+                <div class="gallery-category active" data-category="all" data-translate="catAll">All</div>
+                <div class="gallery-category" data-category="rooms" data-translate="catRooms">Rooms &amp; Suites</div>
+                <div class="gallery-category" data-category="dining" data-translate="catDining">Dining</div>
+                <div class="gallery-category" data-category="amenities" data-translate="catAmenities">Amenities</div>
+                <div class="gallery-category" data-category="events" data-translate="catEvents">Events</div>
+            </div>
+            <div class="gallery-grid-fairmont">
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1568495248636-6432b97bd949?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Hotel Lobby">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="grandLobby">Grand Lobby</h3>
+                        <p data-translate="grandLobbyDesc">Where elegance meets comfort.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Deluxe Room">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="deluxeRoom">Deluxe Room</h3>
+                        <p data-translate="deluxeRoomDesc">Your private sanctuary.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Poolside View">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="poolside">Poolside</h3>
+                        <p data-translate="poolsideDesc">Relax and unwind.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Hotel Exterior">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="hotelExterior">Hotel Exterior</h3>
+                        <p data-translate="hotelExteriorDesc">A modern oasis.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Fitness Center">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="fitnessCenterTitle">Fitness Center</h3>
+                        <p data-translate="fitnessCenterDescGallery">Stay active during your stay.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1562778612-e1e073d25392?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Fine Dining">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="fineDining">Fine Dining</h3>
+                        <p data-translate="fineDiningDesc">A culinary journey.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Suite Bathroom">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="suiteBathroom">Suite Bathroom</h3>
+                        <p data-translate="suiteBathroomDesc">Luxury in every detail.</p>
+                    </div>
+                </div>
+                <div class="gallery-item-fairmont fade-in">
+                    <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60"
+                        alt="Wedding Setup">
+                    <div class="gallery-overlay">
+                        <h3 data-translate="weddings">Weddings</h3>
+                        <p data-translate="weddingsDesc">Unforgettable moments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <!-- Services Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="guestServices">Guest Services</h2>
+                <p data-translate="guestServicesDesc">Exceptional amenities for the discerning traveler</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 data-translate="guestServicesCardTitle">GUEST SERVICES</h3>
+                    <p data-translate="guestServicesCardDesc">Exceptional service tailored to your needs and preferences
+                    </p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 data-translate="mapContactsCardTitle">MAP &amp; CONTACTS</h3>
+                    <p data-translate="mapContactsCardDesc">Find your way around Cairo with our personalized guidance
+                    </p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 data-translate="cateringCardTitle">CATERING SERVICES</h3>
+                    <p data-translate="cateringCardDesc">Exquisite dining experiences for every occasion and preference
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Happenings Section -->
+    <section class="section">
+        <div class="container">
+            <div class="happenings">
+                <div class="happenings-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                        alt="Summer Entertainment">
+                </div>
+                <div class="happenings-content fade-in">
+                    <h2 data-translate="happeningsTitle">Happenings at Villa Misk Hotel</h2>
+                    <p data-translate="happeningsDesc">Villa Misk Hotel is always buzzing with excitement! Our social
+                        calendar is packed with extravagant celebrations and community service events to make your
+                        holiday truly unforgettable.</p>
+                    <h3 data-translate="summerEntertainment">Summer Entertainment</h3>
+                    <p data-translate="summerEntertainmentDesc">With daily local entertainment showcasing Egyptian
+                        nights with oriental vibes, experience summer on the banks at our 5-star hotel in Cairo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Experience Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="unforgettableExp">Unforgettable Experiences</h2>
+                <p data-translate="unforgettableExpDesc">Discover the exceptional amenities and services at Villa Misk Hotel
+                </p>
+            </div>
+
+            <div class="experience-cards">
+                <div class="exp-card fade-in">
+                    <div class="exp-card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+                    </div>
+                    <div class="exp-card-content">
+                        <h3 data-translate="spaTitle">Willow Stream Spa</h3>
+                        <p data-translate="spaDesc">Escape to our luxurious spa for rejuvenating treatments and
+                            therapies designed to restore balance and vitality.</p>
+                        <a href="#" class="btn" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="exp-card fade-in">
+                    <div class="exp-card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+                    </div>
+                    <div class="exp-card-content">
+                        <h3 data-translate="fitnessCenterTitle">Fitness Center</h3>
+                        <p data-translate="fitnessCenterDesc">Stay active during your stay with our state-of-the-art
+                            fitness equipment and personal training services.</p>
+                        <a href="#" class="btn" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="exp-card fade-in">
+                    <div class="exp-card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80');">
+                    </div>
+                    <div class="exp-card-content">
+                        <h3 data-translate="outdoorPool">Outdoor Pool</h3>
+                        <p data-translate="outdoorPoolDesc">Relax by our temperature-controlled outdoor pool with
+                            stunning city views and premium service.</p>
+                        <a href="#" class="btn" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+     <!-- Loyalty Program Section -->
+    <section class="section loyalty-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="loyaltyTitle">Our Loyalty Program</h2>
+                <p data-translate="loyaltyDesc">Join our exclusive loyalty program and unlock a world of benefits.</p>
+            </div>
+            <div class="loyalty-tiers-container">
+                <!-- Silver Tier -->
+                <div class="loyalty-tier-card fade-in">
+                    <div class="tier-header silver">
+                        <div class="tier-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 data-translate="silverTier">Silver</h3>
+                    </div>
+                    <div class="tier-body">
+                        <h4 data-translate="coreBenefits">Core Benefits</h4>
+                        <ul>
+                            <li data-translate="benefitMemberRates"><i class="fas fa-check"></i>Exclusive member rates
+                            </li>
+                            <li data-translate="benefitWifi"><i class="fas fa-check"></i>Complimentary Wi-Fi</li>
+                            <li data-translate="benefitPriorityCheckin"><i class="fas fa-check"></i>Priority check-in
+                                line</li>
+                            <li data-translate="benefitLateCheckout"><i class="fas fa-check"></i>Late check-out upon
+                                availability</li>
+                            <li data-translate="benefitMemberSupport"><i class="fas fa-check"></i>Dedicated member
+                                support</li>
+                            <li data-translate="benefitEarnPoints"><i class="fas fa-check"></i>Earn points on stays
+                                &amp; dining</li>
+                        </ul>
+                        <a href="#" class="btn" data-translate="joinNow">Join Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Gold Tier -->
+                <div class="loyalty-tier-card fade-in">
+                    <div class="tier-header gold">
+                        <div class="tier-icon"><i class="fas fa-star"></i></div>
+                        <h3 data-translate="goldTier">Gold</h3>
+                    </div>
+                    <div class="tier-body">
+                        <h4 data-translate="allSilverPlus">All Silver benefits, plus:</h4>
+                        <ul>
+                            <li data-translate="benefitRoomUpgrade"><i class="fas fa-check"></i>Room upgrade upon
+                                availability</li>
+                            <li data-translate="benefitWelcomeAmenity"><i class="fas fa-check"></i>Welcome amenity on
+                                arrival</li>
+                            <li data-translate="benefitBonus25"><i class="fas fa-check"></i>25% bonus points on all
+                                stays</li>
+                            <li data-translate="benefitEarlyCheckin"><i class="fas fa-check"></i>Early check-in upon
+                                availability</li>
+                            <li data-translate="benefitWelcomeDrink"><i class="fas fa-check"></i>A complimentary welcome
+                                drink</li>
+                            <li data-translate="benefitPartnerOffers"><i class="fas fa-check"></i>Exclusive partner
+                                offers</li>
+                        </ul>
+                        <a href="#" class="btn" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Platinum Tier -->
+                <div class="loyalty-tier-card fade-in">
+                    <div class="tier-header platinum">
+                        <div class="tier-icon"><i class="fas fa-gem"></i></div>
+                        <h3 data-translate="platinumTier">Platinum</h3>
+                    </div>
+                    <div class="tier-body">
+                        <h4 data-translate="allGoldPlus">All Gold benefits, plus:</h4>
+                        <ul>
+                            <li data-translate="benefitGuaranteedUpgrade"><i class="fas fa-check"></i>Guaranteed room
+                                upgrade</li>
+                            <li data-translate="benefitLoungeAccess"><i class="fas fa-check"></i>Exclusive access to
+                                Executive Lounge</li>
+                            <li data-translate="benefitBonus50"><i class="fas fa-check"></i>50% bonus points on all
+                                stays</li>
+                            <li data-translate="benefitBreakfast"><i class="fas fa-check"></i>Complimentary daily
+                                breakfast</li>
+                            <li data-translate="benefitSpaAccess"><i class="fas fa-check"></i>Free access to spa
+                                facilities</li>
+                            <li data-translate="benefitConcierge"><i class="fas fa-check"></i>Personalized concierge
+                                service</li>
+                        </ul>
+                        <a href="#" class="btn" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Partners Section -->
+<section class="section partners-section">
+    <div class="container">
+        <div class="section-title fade-in">
+            <h2 data-translate="partnersTitle">Our Partners</h2>
+            <p data-translate="partnersDesc">We collaborate with world-class brands to enhance your experience</p>
+        </div>
+        <div class="partners-slider">
+            <div class="partners-slide-track">
+                <!-- Original Logos with Links -->
+                <div class="partner-logo-slide">
+                    <a href="https://www.marriott.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1HGYkWuwwEEpAA7Ej7tgokxrJhk1ao7PL&amp;sz=w600" alt="Marriott">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.hilton.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1E7un7rVHSdIH7Yo9ZMv8UkCCJpP8iMwN&amp;sz=w600" alt="Hilton">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.hyatt.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1QfzlmkAq2XhJucUdJzXfCxZXhlW_ekyf&amp;sz=w600" alt="Hyatt">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.fourseasons.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1jXXbZjSFukRFk8J_Jk9rc1xoZjHz_AHb&amp;sz=w600" alt="Four Seasons">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.shangri-la.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1NyRSGHM7kQ7GJAJddEZysrh20xIywbrn&amp;sz=w600" alt="Shangri-La">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.ritzcarlton.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1KwKzr4oa1QM79dQpPHJMBwU39Dq__2I1&amp;sz=w600" alt="Ritz-Carlton">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://group.accor.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1dzwKzRtrX4rBjaVqUPIsEdiJ6fhCCYcq&amp;sz=w600" alt="Accor">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.ihg.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1AiGo-b5FYEFs8V8VET9R8TEJe9vERq4R&amp;sz=w600" alt="IHG">
+                    </a>
+                </div>
+
+                <!-- Duplicated Logos for seamless loop -->
+                <div class="partner-logo-slide">
+                    <a href="https://www.marriott.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1HGYkWuwwEEpAA7Ej7tgokxrJhk1ao7PL&amp;sz=w600" alt="Marriott">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.hilton.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1E7un7rVHSdIH7Yo9ZMv8UkCCJpP8iMwN&amp;sz=w600" alt="Hilton">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.hyatt.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1QfzlmkAq2XhJucUdJzXfCxZXhlW_ekyf&amp;sz=w600" alt="Hyatt">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.fourseasons.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1jXXbZjSFukRFk8J_Jk9rc1xoZjHz_AHb&amp;sz=w600" alt="Four Seasons">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.shangri-la.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1NyRSGHM7kQ7GJAJddEZysrh20xIywbrn&amp;sz=w600" alt="Shangri-La">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.ritzcarlton.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1KwKzr4oa1QM79dQpPHJMBwU39Dq__2I1&amp;sz=w600" alt="Ritz-Carlton">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://group.accor.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1dzwKzRtrX4rBjaVqUPIsEdiJ6fhCCYcq&amp;sz=w600" alt="Accor">
+                    </a>
+                </div>
+                <div class="partner-logo-slide">
+                    <a href="https://www.ihg.com" target="_blank" rel="noopener">
+                        <img src="https://drive.google.com/thumbnail?id=1AiGo-b5FYEFs8V8VET9R8TEJe9vERq4R&amp;sz=w600" alt="IHG">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ Section -->
+    <section class="section faq-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="faqTitle">Frequently Asked Questions</h2>
+                <p style="color: white;" data-translate="faqDesc">Find answers to common questions about your stay at Villa Misk Hotel</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq1q">
+                        What time is check-in and check-out? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq1a">
+                        Check-in time is at 3:00 PM and check-out is at 12:00 PM. Early check-in and late check-out may
+                        be available upon request, subject to availability and additional charges.
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq2q">
+                        Do you offer airport transportation? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq2a">
+                        Yes, we offer luxury airport transportation services. Please contact our concierge team at least
+                        24 hours prior to your arrival to arrange this service. Additional charges apply.
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq3q">
+                        Is the hotel suitable for business events? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq3a">
+                        Absolutely. We offer state-of-the-art meeting and event facilities with capacity for up to 500
+                        guests. Our dedicated events team will ensure your business meeting or conference is executed
+                        flawlessly.
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq4q">
+                        What dining options are available? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq4a">
+                        We offer multiple dining experiences including international cuisine at our main restaurant,
+                        authentic Vietnamese at Saigon, world-renowned Japanese at Nobu, and crafted cocktails at Bar 88
+                        with stunning views.
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq5q">
+                        Do you have facilities for children? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq5a">
+                        Yes, we are family-friendly. We offer children's activities, babysitting services,
+                        child-friendly menus, and connecting rooms for families. Please inform us of any specific needs
+                        when making your reservation.
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-translate="faq6q">
+                        What safety measures are in place? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-translate="faq6a">
+                        Guest safety is our priority. We have 24-hour security, surveillance systems, in-room safes, and
+                        trained staff. We also follow all recommended health and safety protocols to ensure a safe
+                        environment for all guests.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Text Highlight Section -->
+    <section class="text-highlight">
+        <div class="container">
+            <h2 class="fade-in" data-translate="highlightTitle"><span> luxury</span>, where ancient wonders meet modern
+                comfort.</h2>
+            <p class="fade-in" data-translate="highlightDesc">Discover the heart of Cairo from the majestic heights of
+                our 553 opulent rooms and suites, while indulging in a symphony of international flavors and exquisite
+                local delicacies. Embark on an unforgettable journey to the awe-inspiring pyramids of Giza, or lose
+                yourself in the tranquil embrace of a luxurious cruise .</p>
+        </div>
+    </section>
+
+  
+
+    <!-- Discover Your Hotel Slider -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="discoverHotel">Discover Your Hotel</h2>
+                <p data-translate="discoverHotelDesc">Experience the exceptional amenities and services at Villa Misk Hotel
+                </p>
+            </div>
+
+            <div class="discover-slider">
+                <div class="discover-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="discover-content">
+                        <h3 data-translate="poolExperience">Luxury Pool Experience</h3>
+                        <p data-translate="poolExperienceDesc">Relax by our temperature-controlled outdoor pool with
+                            stunning city views and premium service.</p>
+                        <a href="#" class="btn btn-outline" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="discover-slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="discover-content">
+                        <h3 data-translate="spaTitle">Willow Stream Spa</h3>
+                        <p data-translate="spaDesc">Escape to our luxurious spa for rejuvenating treatments and
+                            therapies designed to restore balance and vitality.</p>
+                        <a href="#" class="btn btn-outline" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="discover-slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80');">
+                    <div class="discover-content">
+                        <h3 data-translate="fitnessCenterTitle">Fitness Center</h3>
+                        <p data-translate="fitnessCenterDesc">Stay active during your stay with our state-of-the-art
+                            fitness equipment and personal training services.</p>
+                        <a href="#" class="btn btn-outline" data-translate="learnMore">Learn More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="slider-nav">
+                    <div class="slider-btn discover-prev-btn"><i class="fas fa-chevron-left"></i></div>
+                    <div class="slider-btn discover-next-btn"><i class="fas fa-chevron-right"></i></div>
+                </div>
+
+                <div class="slider-dots">
+                    <div class="slider-dot" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot active" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+   
+   
+
+    <!-- Reviews Section -->
+    <section class="section reviews-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="guestExperiences">Guest Experiences</h2>
+                <p data-translate="guestExperiencesDesc">Discover what our valued guests have to say about their stay at
+                    VIlla Misk Hotel</p>
+            </div>
+
+            <div class="reviews-container">
+                <div class="review-card fade-in">
+                    <div class="review-text" data-translate="review1">
+                        Our stay at VIlla Misk Hotel was absolutely exceptional. The attention to detail, impeccable
+                        service, and breathtaking views made our anniversary celebration truly unforgettable. We
+                        especially enjoyed the world-class dining experiences.
+                    </div>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                                alt="Robert Johnson">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 data-translate="reviewer1Name">Robert Johnson</h4>
+                            <p data-translate="reviewer1Location">London, UK</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-text" data-translate="review2">
+                        The luxury spa experience was beyond compare. The therapists were highly skilled, and the
+                        facilities were pristine. Combined with the stunning pool area and attentive staff, this was the
+                        rejuvenating getaway we needed.
+                    </div>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                                alt="Sarah Williams">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 data-translate="reviewer2Name">Sarah Williams</h4>
+                            <p data-translate="reviewer2Location">New York, USA</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-text" data-translate="review3">
+                        As a business traveler, I appreciate efficiency combined with luxury. Villa Misk Hotel delivered on
+                        both fronts. The executive lounge, meeting facilities, and high-speed internet made working a
+                        pleasure amidst the stunning surroundings.
+                    </div>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">
+                            <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                                alt="James Chen">
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 data-translate="reviewer3Name">James Chen</h4>
+                            <p data-translate="reviewer3Location">Singapore</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+   
+    
+     <!-- Sign Up Modal -->
+    <div class="modal signup-modal">
+        <div class="modal-content">
+            <span class="close-modal"><i class="fas fa-times"></i></span>
+            <h2 data-translate="signupTitle">Create Your Account</h2>
+            <form class="signup-form">
+                <div class="form-group">
+                    <label for="signup-firstname" data-translate="firstNameLabel">First Name</label>
+                    <input type="text" id="signup-firstname" required="">
+                </div>
+                <div class="form-group">
+                    <label for="signup-lastname" data-translate="lastNameLabel">Last Name</label>
+                    <input type="text" id="signup-lastname" required="">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email" data-translate="emailLabel">Email Address</label>
+                    <input type="email" id="signup-email" required="">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password" data-translate="passwordLabel">Password</label>
+                    <input type="password" id="signup-password" required="">
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm" data-translate="confirmPasswordLabel">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required="">
+                </div>
+                <button type="submit" class="btn" data-translate="createAccountBtn">Create Account <i
+                        class="fas fa-arrow-right"></i></button>
+                <div class="modal-footer">
+                    <p data-translate="hasAccount">Already have an account? <a href="#" class="show-login"
+                            data-translate="loginLink">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-translate="contactUs">Contact Us</h2>
+                <p data-translate="contactUsDesc">Get in touch with our team for reservations and inquiries</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <h3 data-translate="hotelLocation">HOTEL LOCATION</h3>
+                    <div class="contact-info">
+                        <h4 data-translate="address">Address</h4>
+                        <p data-translate="addressValue"> Towers 2005 B, Corniche El Nil, Ramlet Beaulac 2466 CAIRO
+                            Egypt</p>
+                    </div>
+                    <div class="contact-info">
+                        <h4 data-translate="parkingLot">Parking Lot</h4>
+                        <p data-translate="parkingDetails">Details</p>
+                        <p data-translate="parkingIncluded">Parking included</p>
+                    </div>
+                </div>
+                <div class="contact-card fade-in">
+                    <h3 data-translate="hotelContact">HOTEL CONTACT</h3>
+                    <div class="contact-info">
+                        <h4 data-translate="telephone">Telephone</h4>
+                        <p data-translate="telValue">+20 224619494</p>
+                    </div>
+                    <div class="contact-info">
+                        <h4 data-translate="email">Email</h4>
+                        <p data-translate="emailValue">Villa Misk Hotel.reservations@VillaMisk Hotel.com</p>
+                    </div>
+                </div>
+                <div class="contact-card fade-in">
+                    <h3 data-translate="tollFree">TOLL FREE ROOM RESERVATION</h3>
+                    <div class="contact-info">
+                        <h4 data-translate="telephone">Telephone</h4>
+                        <p data-translate="tollFreeValue">+20 15 01692117</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="background:black" class="footer-content">
+                <div class="footer-column">
+                    <h3 data-translate="velvetHotel">Villa Misk Hotel</h3>
+                    <ul>
+                        <li data-translate="footerAddr1"><i class="fas fa-map-marker-alt"></i> Towers, 2005B Corniche El
+                            Nil</li>
+                        <li data-translate="footerAddr2"><i class="fas fa-map-pin"></i> Cairo, Egypt</li>
+                        <li data-translate="footerPhone"><i class="fas fa-phone"></i> +20 2 2461 9494</li>
+                        <li data-translate="footerEmail"><i class="fas fa-envelope"></i> cairo@VillaMisk Hotel.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="explore">Explore</h3>
+                    <ul>
+                        <li><a href="rooms.html" data-translate="footerAccommodations">Accommodations</a></li>
+                        <li><a href="dining.html" data-translate="footerDining">Dining</a></li>
+                        <li><a href="#" data-translate="footerSpa">Spa &amp; Wellness</a></li>
+                        <li><a href="events.html" data-translate="footerMeetings">Meetings &amp; Events</a></li>
+                        <li><a href="offers.html" data-translate="footerOffers">Special Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="connect">Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook-f"></i> <span
+                                    data-translate="facebook">Facebook</span></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> <span
+                                    data-translate="instagram">Instagram</span></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> <span data-translate="twitter">Twitter</span></a>
+                        </li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i> <span
+                                    data-translate="linkedin">LinkedIn</span></a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="newsletter">Newsletter</h3>
+                    <p data-translate="newsletterDesc">Subscribe to our newsletter for exclusive offers and updates.</p>
+                    <form>
+                        <input type="email" data-translate-placeholder="newsletterPlaceholder"
+                            style="padding: 12px; width: 100%; margin-bottom: 15px; border: none; border-radius: 0; background: rgba(255,255,255,0.1); color: white;">
+                        <button type="submit" class="btn" data-translate="subscribe"
+                            style="width: 100%; background: var(--gold); color: var(--navy); border: none;">Subscribe <i
+                                class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="copyright">© 2023 Villa Misk Hotel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>

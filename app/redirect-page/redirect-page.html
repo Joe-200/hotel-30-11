@@ -1,0 +1,65 @@
+<!-- Font Awesome 6 -->
+<div #speakerCursor id="speakerCursor"></div>
+
+
+<div class="hero-container">
+
+  <!-- Background Video -->
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="/1.mp4" type="video/mp4" />
+  </video>
+
+
+  <div class="social-icons">
+  <a href="#" aria-label="TikTok" class="icon-tiktok">
+    <img src="/TiktokLogo-1.svg" alt="TikTok Icon">
+  </a>
+  <a href="#" aria-label="Snapchat" class="icon-snapchat">
+    <img src="/SnapchatLogo-1.svg" alt="Snapchat Icon">
+  </a>
+  <a href="#" aria-label="Instagram" class="icon-instagram">
+    <img src="/InstagramLogo-1.svg" alt="Instagram Icon">
+  </a>
+  <a href="#" aria-label="Facebook" class="icon-facebook">
+    <img  src="/FacebookLogo-1.svg" alt="Facebook Icon">
+  </a>
+</div>
+
+<audio #bgMusic id="bgMusic" loop autoplay>
+  <source src="/Late_Night_Relaxing_Night_Jazz_Soothing_Jazz_Music_for_Sleep_RelaxMP3 (mp3cut.net).mp3" type="audio/mpeg">
+</audio>
+
+
+
+
+<!-- Custom Speaker Cursor -->
+
+  <!-- Scroll Down/Up Arrow -->
+  <div class="scroll-down" id="scrollArrow" onclick="scrollToContent()">
+    <div class="scroll-text" id="scrollText">scroll down to start the experience</div>
+    <div class="scroll-arrow" id="scrollArrowIcon"></div>
+  </div>
+
+ <!-- LEFT SIDE -->
+<div class="bottom-left side-block">
+  <div class="logo-container left-logo-container">
+    <a routerLink="Main">
+      <img src="/dmam-removebg-preview.png" alt="Dmam Logo" class="logo">
+    </a>
+  </div>
+  <a routerLink="Main" class="btn btn-outline left-cta-button">Dmam</a>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="bottom-right side-block">
+  <div class="logo-container right-logo-container">
+    <a routerLink="Main">
+      <img src="khobr.png" alt="Khobr Logo" class="logo">
+    </a>
+  </div>
+  <a routerLink="Main" class="btn btn-outline right-cta-button">Khobr</a>
+</div>
+
+</div>
+
+<div class="scroll-pusher"></div>
